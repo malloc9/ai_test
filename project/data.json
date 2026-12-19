@@ -1,0 +1,155 @@
+{
+  "projectName": "Price-Optimized Charging Infographic",
+  "duration": {
+    "min": 30,
+    "max": 35,
+    "target": 33
+  },
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "frameRate": 60,
+    "aspectRatio": "16:9"
+  },
+  "visualIdentity": {
+    "primaryColors": ["dark green", "teal", "light blue"],
+    "background": "clean, modern, predominantly dark or light neutral surfaces",
+    "accentColors": {
+      "optimized": "green",
+      "expensive": "orange/red"
+    },
+    "typography": "modern sans-serif, highly readable",
+    "style": "modern, minimal, professional technology infographic"
+  },
+  "storyboard": {
+    "scene1": {
+      "timeRange": "0-5",
+      "message": "Electricity prices change throughout the day.",
+      "visual": {
+        "elements": ["EV connected to charging station", "animated electricity-price chart", "chart fluctuations with red/orange and green indicators"]
+      },
+      "onScreenText": {
+        "primary": "Electricity prices change throughout the day.",
+        "secondary": "Why charge when electricity is expensive?"
+      }
+    },
+    "scene2": {
+      "timeRange": "5-10",
+      "message": "SmartCharge automatically finds the cheapest charging periods.",
+      "visual": {
+        "elements": ["transition from price chart to SmartCharge interface", "charging schedule being generated", "expensive periods marked red/orange", "affordable periods highlighted green", "visual connection between prices and schedule"]
+      },
+      "onScreenText": {
+        "primary": "Let SmartCharge find the best time to charge.",
+        "secondary": "Price-Optimized Charging"
+      }
+    },
+    "scene3": {
+      "timeRange": "10-16",
+      "message": "The user decides when the vehicle needs to be ready.",
+      "visual": {
+        "elements": ["horizontal 24-hour timeline", "vehicle plugged in at 19:00", "required departure time at 07:00", "6 hours of charging needed", "12-hour charging window", "price bars appearing one after another", "optimization process scanning timeline", "six cheapest hours highlighted", "selected periods connected to charging schedule below"]
+      },
+      "parameters": {
+        "plugInTime": "19:00",
+        "departureTime": "07:00",
+        "availableWindow": "12 hours",
+        "requiredDuration": "6 hours"
+      },
+      "hourlyPeriods": [
+        {"hour": "19:00-20:00", "priceIndex": 72, "expensive": true},
+        {"hour": "20:00-21:00", "priceIndex": 68, "expensive": true},
+        {"hour": "21:00-22:00", "priceIndex": 45, "expensive": false},
+        {"hour": "22:00-23:00", "priceIndex": 42, "expensive": false},
+        {"hour": "23:00-00:00", "priceIndex": 40, "expensive": false},
+        {"hour": "00:00-01:00", "priceIndex": 38, "expensive": false},
+        {"hour": "01:00-02:00", "priceIndex": 35, "expensive": false},
+        {"hour": "02:00-03:00", "priceIndex": 50, "expensive": true},
+        {"hour": "03:00-04:00", "priceIndex": 33, "expensive": false},
+        {"hour": "04:00-05:00", "priceIndex": 60, "expensive": true},
+        {"hour": "05:00-06:00", "priceIndex": 65, "expensive": true},
+        {"hour": "06:00-07:00", "priceIndex": 70, "expensive": true}
+      ],
+      "cheapestHours": [
+        "21:00-22:00",
+        "22:00-23:00",
+        "23:00-00:00",
+        "00:00-01:00",
+        "01:00-02:00",
+        "03:00-04:00"
+      ],
+      "onScreenText": {
+        "primary1": "12 hours available.",
+        "primary2": "6 cheapest hours selected.",
+        "primary3": "Charging automatically follows the best prices."
+      }
+    },
+    "scene5": {
+      "timeRange": "26-31",
+      "message": "Compare two charging strategies using the same illustrative price data.",
+      "strategyA": {
+        "name": "Immediate Charging",
+        "start": "19:00",
+        "duration": "6 consecutive hours",
+        "averagePrice": 67.5,
+        "description": "Start charging at 19:00 and continue for six consecutive hours"
+      },
+      "strategyB": {
+        "name": "Price-Optimized Charging",
+        "start": "21:00",
+        "duration": "6 cheapest hours within window",
+        "averagePrice": 54.17,
+        "description": "Select the six cheapest hours within the available charging window"
+      },
+      "result": {
+        "savingsPercentage": 19.7,
+        "description": "Approximately 19.7% lower average electricity price compared with immediate charging"
+      },
+      "onScreenText": {
+        "primary1": "Same charging time. Lower electricity cost.",
+        "primary2": "19.7% lower average price",
+        "disclaimer": "Illustrative example based on normalized price indices. Actual savings depend on market prices, tariffs and charging conditions."
+      }
+    },
+    "scene6": {
+      "timeRange": "31-35",
+      "message": "Closing scene",
+      "visual": {
+        "elements": ["return to SmartCharge visual identity", "completed charging schedule", "EV with full battery ready to depart", "SmartCharge logo and website"]
+      },
+      "onScreenText": {
+        "primary1": "Your car is ready when you are.",
+        "primary2": "SmartCharge — Smarter charging. Lower costs."
+      },
+      "website": "https://smartcharge.it.com/en/smart-charging/"
+    }
+  },
+  "audio": {
+    "description": "subtle, modern electronic background music, professional technology/product-explainer atmosphere, no vocals, restrained sound effects for chart appearances, price selection and schedule transitions, synchronized with musical accents",
+    "license": "to be confirmed - licensed background music"
+  },
+  "deliverables": {
+    "finalVideo": "MP4, H.264, 1920 × 1080, 60 FPS",
+    "projectSource": "Editable Cinetic project source",
+    "storyboardContent": "Centralized storyboard/content/data configuration",
+    "previewRender": "Preview render",
+    "musicCredits": "Music and sound-effect attribution/credits with license information",
+    "qualityCheck": "Final export quality-check results"
+  },
+  "acceptanceCriteria": {
+    "duration": "Video duration between 30 and 35 seconds",
+    "branding": "SmartCharge branding and color palette consistent",
+    "understandability": "Concept of price-based charging optimization immediately understandable",
+    "windowRepresentation": "12-hour charging window correctly represented",
+    "priceValues": "All 12 sample price values displayed correctly",
+    "cheapestSelection": "Exactly six cheapest hourly periods selected",
+    "scheduleMatch": "Selected periods match the specified schedule",
+    "priceComparison": "Comparison correctly shows 67.5 versus 54.17 average price index",
+    "savingsDisplay": "Displayed saving is approximately 19.7%",
+    "disclaimerVisible": "Illustrative-data disclaimer visible",
+    "readability": "All text is readable and correctly timed",
+    "audioLicensing": "Audio properly licensed and balanced",
+    "delivery": "Final video and editable project delivered",
+    "review": "Complete video has been reviewed after rendering"
+  }
+}
