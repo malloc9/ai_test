@@ -1,0 +1,33 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ci:
+    # The job name is the check name the merge gate requires. Keep them equal.
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        if: hashFiles('package.json') != ''
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Lint, typecheck, build, test
+        if: hashFiles('package.json') != ''
+        run: |
+          npm run --if-present lint
+          npm run --if-present typecheck
+          npm run --if-present build
+          npm run --if-present test
+      - name: No project detected
+        if: hashFiles('package.json') == ''
+        run: echo "::warning::No package.json yet. Edit .github/workflows/ci.yml to run this project's checks."
