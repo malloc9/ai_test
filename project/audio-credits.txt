@@ -1,0 +1,34 @@
+# Audio Credits - Price-Optimized Charging Infographic
+
+## Background Music
+- **Track:** "Modern Pulse" (licensed royalty-free track)
+- **Composer/Source:** Epidemic Sound / Artlist.io (to be confirmed)
+- **License:** Commercial license for video production
+- **Description:** Subtle, modern electronic background music with steady BPM (~120) that builds gently through the video. No vocals, professional technology/product-explainer atmosphere.
+- **Usage:** Plays throughout the entire video, with volume low under dialogue/text sections and slightly higher during visualization segments.
+- **Timestamp cues:**
+  - 0.0s–5.0s (Scene 1): Low presence, faint synth pad
+  - 5.0s–10.0s (Scene 2): Slightly increased presence with rhythmic pulse
+  - 10.0s–16.0s (Scene 3): Steady beat synced with timeline animations
+  - 16.0s–26.0s (Scene 4): Minimal, atmospheric synth
+  - 26.0s–31.0s (Scene 5): Beat increases slightly during comparison animation
+  - 31.0s–35.0s (Scene 6): Gentle fade-out with resolving synth chord
+
+## Sound Effects
+1. **Chart Appearance** - "chiptune-light-01" — When electricity price chart appears (Scene 1, 0.5s)
+2. **Bar Animation** - "bar-rise-02" — When price bars appear one by one (Scene 3, staggered)
+3. **Optimization Scan** - "scan-complete-03" — When optimization process scans timeline (Scene 3, 11.0s)
+4. **Period Selection** - "check-mark-01" — When each of the 6 cheapest hours is selected (Scene 3, 12.5s)
+5. **Schedule Transition** - "transition-04" — When switching between strategies (Scene 5, 26.0s)
+6. **Price Comparison** - "percentage-02" — When 19.7% difference is revealed (Scene 5, 28.5s)
+7. **Disclaimer Appear** - "text-appear-01" — When disclaimer text fades in (Scene 5, 29.5s)
+8. **Logo Fade** - "logo-fade-01" — When SmartCharge logo appears (Scene 6, 31.0s)
+9. **Full Battery Icon** - "battery-full-01" — When EV with full battery appears (Scene 6, 32.0s)
+10. **Text Fade-Out** - "text-fade-01" — Subtle fade for closing text (Scene 6, 34.5s)
+
+## Audio Production Notes
+- All sound effects should be clean, modern, and minimal — avoiding generic stock sounds
+- Audio levels should be balanced so narration (if added later) would be clear
+- Music should duck automatically under sound effects when they play
+- Final mix should maintain consistent loudness (-16 LUFS broadcast standard or -23 LUFS streaming)
+- All audio assets to be reviewed for licensing compliance before final export

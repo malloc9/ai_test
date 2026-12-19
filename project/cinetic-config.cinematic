@@ -1,0 +1,499 @@
+/* Cinetic Studio v3 Project Configuration
+   Price-Optimized Charging Infographic Video
+   Generated from centralized storyboard/data
+*/
+
+# Project Settings
+project {
+    name "Price-Optimized Charging Infographic"
+    version 1.0
+    format {
+        resolution 1920 1080
+        frameRate 60
+        duration 33
+    }
+    colorspace sRGB
+    backgroundColor "#0A0A0A" /* dark neutral background */
+}
+
+# Color Palette - SmartCharge Visual Identity
+colors {
+    primaryDarkGreen "#0D5A27"
+    primaryTeal "#1A7A7E"
+    primaryLightBlue "#2A9D8F"
+    accentGreen "#2ECC71"
+    accentOrange "#E67E22"
+    accentRed "#C0392B"
+    textPrimary "#ECF0F1"
+    textSecondary "#7F8C8D"
+}
+
+# Font Configuration
+fonts {
+    main "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    size 28
+    sizeMobile 24
+}
+
+# Scene Timeline
+scenes 6
+
+# Scene 1: The Problem (0.0 - 5.0 seconds)
+scene 1 {
+    time 0.0 5.0
+    title "The Problem"
+    background "#0A0A0A"
+    
+    /* EV and Charging Station Illustration */
+    element evConnector {
+        type "illustration"
+        style "minimalist"
+        position 960 540
+        scale 0.8
+        color "#1A7A7E"
+        animation "fadeInUp 0.5s 0s"
+    }
+    
+    /* Electricity Price Chart */
+    element priceChart {
+        type "chart"
+        dataSource "data.json #PRICE_DATA"
+        type "bar"
+        orientation "vertical"
+        range 0 100
+        colorScheme {
+            expensive "#E67E22"
+            affordable "#2ECC71"
+        }
+        animation "staggerIn 1s 0s"
+        transitions {
+            priceChange "smooth"
+            barHighlight "pulse 1.5s"
+        }
+    }
+    
+    /* On-screen text */
+    element text1 {
+        type "text"
+        content "Electricity prices change throughout the day."
+        font "Inter, 28px"
+        position 960 200
+        color "#ECF0F1"
+        animation "fadeIn 0.5s 0.5s"
+    }
+    
+    element text2 {
+        type "text"
+        content "Why charge when electricity is expensive?"
+        font "Inter, 24px"
+        position 960 260
+        color "#7F8C8D"
+        animation "fadeIn 0.5s 0.8s"
+    }
+}
+
+# Scene 2: Introduce SmartCharge (5.0 - 10.0 seconds)
+scene 2 {
+    time 5.0 10.0
+    title "SmartCharge Introduction"
+    background "#0A0A0A"
+    
+    /* Transition from price chart to SmartCharge interface */
+    element transition {
+        type "transition"
+        effect "slideLeft 1.0s"
+        from "priceChart"
+        to "smartChargeInterface"
+    }
+    
+    /* SmartCharge Interface Concept */
+    element smartChargeInterface {
+        type "illustration"
+        style "app-interface"
+        position 960 540
+        scale 1.0
+        color "#1A7A7E"
+        animation "fadeIn 0.5s 0.0s"
+    }
+    
+    /* Charging Schedule Being Generated */
+    element chargingSchedule {
+        type "timeline"
+        dataSource "data.json #CHEAPEST_HOURS"
+        position 960 800
+        color {
+            expensive "#E67E22"
+            affordable "#2ECC71"
+        }
+        animation "staggerIn 1s 0.3s"
+    }
+    
+    /* Price markers: expensive red/orange, affordable green */
+    element priceMarkers {
+        type "labels"
+        dataSource "data.json #PRICE_DATA"
+        position "per-bar"
+        style "colored-dots"
+        expensiveColor "#E67E22"
+        affordableColor "#2ECC71"
+    }
+    
+    /* Visual connection between prices and schedule */
+    element connectionLines {
+        type "lines"
+        dataConnections "price-to-schedule"
+        color "#1ABC9C"
+        style "dashed-subtle"
+        animation "fadeIn 0.5s 1.0s"
+    }
+    
+    /* On-screen text */
+    element text3 {
+        type "text"
+        content "Let SmartCharge find the best time to charge."
+        font "Inter, 28px"
+        position 960 180
+        color "#ECF0F1"
+        animation "fadeIn 0.5s 1.5s"
+    }
+    
+    element text4 {
+        type "text"
+        content "Price-Optimized Charging"
+        font "Inter, 24px, bold"
+        position 960 240
+        color "#1ABC9C"
+        animation "fadeIn 0.5s 1.3s"
+    }
+}
+
+# Scene 3: Define Charging Requirements (10.0 - 16.0 seconds)
+scene 3 {
+    time 10.0 16.0
+    title "Charging Requirements"
+    background "#0A0A0A"
+    
+    /* Horizontal 24-hour timeline */
+    element timeline24h {
+        type "timeline"
+        totalWidth "24 hours"
+        position 960 400
+        height 40
+        markers {
+            hourInterval 1
+            format "HH:00"
+            color "#7F8C8D"
+        }
+        currentPeriodHighlight true
+        animation "fadeIn 0.5s 0.0s"
+    }
+    
+    /* Vehicle plugged in at 19:00 */
+    element evPlugged {
+        type "icon"
+        name "ev-plugged"
+        position { hourToX 19 } 200
+        color "#1A7A7E"
+        animation "popIn 0.5s 0.3s"
+    }
+    
+    /* Departure time at 07:00 */
+    element departureTime {
+        type "icon"
+        name "clock"
+        position { hourToX 7 } 340
+        color "#E67E22"
+        animation "popIn 0.5s 0.6s"
+    }
+    
+    /* 6 hours of charging requirement */
+    element chargingRequirement {
+        type "highlight"
+        timeline "10-07"  /* 19:00 to 07:00 */
+        duration 6
+        color {"start": "#1A7A7E", "end": "#2ECC71"}
+        animation "growFromCenter 1s 0.8s"
+    }
+    
+    /* 12 hourly periods as vertical bars */
+    element hourlyBars {
+        type "bar-chart"
+        dataSource "data.json #PRICE_DATA"
+        totalPeriods 12
+        orientation "horizontal"
+        timelineReference "24h"
+        barHeightScale 0.8
+        expensiveColor "#E67E22"
+        affordableColor "#2ECC71"
+        animation "staggerIn 1.2s 0.0s"
+        staggerDelay 0.1
+    }
+    
+    /* Optimization process scanning entire timeline */
+    element optimizationScan {
+        type "animation"
+        effect "scan-line 2s"
+        direction "left-to-right"
+        timelineReference "24h"
+        color "#1ABC9C"
+        animation "loop 2s 11.0s"
+    }
+    
+    /* Six cheapest hours highlighted */
+    element cheapestHighlight {
+        type "highlight-bars"
+        dataIndices "3,4,5,6,7,9"  /* indices for cheapest hours */
+        color "#2ECC71"
+        animation "pulse 1.5s 12.5s"
+    }
+    
+    /* Selected periods connected to charging schedule below */
+    element scheduleConnection {
+        type "connectors"
+        from "cheapestHighlight"
+        to "chargingScheduleBelow"
+        color "#1ABC9C"
+        style "arrow-curved"
+    }
+    
+    /* Demonstrates charging does not happen immediately after plugging in */
+    element delayedCharging {
+        type "animation"
+        effect "delayed-start"
+        from "19:00"
+        to "21:00"
+        color "#8E44AD"
+        animation "fadeIn 0.5s 13.5s"
+    }
+    
+    /* On-screen text */
+    element text5a {
+        type "text"
+        content "12 hours available."
+        font "Inter, 28px"
+        position 960 180
+        color "#ECF0F1"
+        animation "fadeIn 0.5s 0.0s"
+    }
+    
+    element text5b {
+        type "text"
+        content "6 cheapest hours selected."
+        font "Inter, 28px"
+        position 960 220
+        color "#ECF0F1"
+        animation "fadeIn 0.5s 0.4s"
+    }
+    
+    element text5c {
+        type "text"
+        content "Charging automatically follows the best prices."
+        font "Inter, 24px"
+        position 960 260
+        color "#7F8C8D"
+        animation "fadeIn 0.5s 0.8s"
+    }
+}
+
+# Scene 4: Optimization Process (16.0 - 26.0 seconds)
+scene 4 {
+    time 16.0 26.0
+    title "Optimization Comparison"
+    background "#0A0A0A"
+    
+    /* Summary of optimization results */
+    element optimizationSummary {
+        type "callout"
+        title "6 cheapest hours identified"
+        content "Total selected duration: 6 hours"
+        position 960 200
+        color "#2ECC71"
+        animation "fadeIn 0.5s 0.0s"
+    }
+    
+    /* Summary of price data displayed */
+    element priceSummary {
+        type "statistics"
+        dataSource "data.json #PRICE_DATA"
+        highlightedIndices "3,4,5,6,7,9"
+        position 960 300
+        animation "fadeIn 0.5s 0.5s"
+    }
+    
+    element textTransition {
+        type "text"
+        content "Now comparing charging strategies..."
+        font "Inter, 26px"
+        position 960 400
+        color "#1ABC9C"
+        animation "fadeIn 0.5s 1.0s"
+    }
+}
+
+# Scene 5: Show the Benefit (26.0 - 31.0 seconds)
+scene 5 {
+    time 26.0 31.0
+    title "Strategy Comparison"
+    background "#0A0A0A"
+    
+    /* Two side-by-side charging schedules */
+    element strategyA {
+        type "charging-schedule"
+        name "Strategy A: Immediate Charging"
+        start "19:00"
+        duration "6 consecutive hours"
+        periods "19:00-20:00, 20:00-21:00, 21:00-22:00, 22:00-23:00, 23:00-00:00, 00:00-01:00"
+        averagePrice 67.5
+        color {"primary": "#E67E22", "background": "#2C3E50"}
+        animation "slideInLeft 1s 0.0s"
+    }
+    
+    element strategyB {
+        type "charging-schedule"
+        name "Strategy B: Price-Optimized Charging"
+        start "21:00"
+        duration "6 cheapest hours within window"
+        periods "21:00-22:00, 22:00-23:00, 23:00-00:00, 00:00-01:00, 01:00-02:00, 03:00-04:00"
+        averagePrice 54.17
+        color {"primary": "#2ECC71", "background": "#2C3E50"}
+        animation "slideInRight 1s 0.3s"
+    }
+    
+    /* Average price index display */
+    element priceIndexA {
+        type "stat-display"
+        label "Average price index:"
+        value 67.5
+        color "#E67E22"
+        animation "fadeIn 0.5s 0.5s"
+    }
+    
+    element priceIndexB {
+        type "stat-display"
+        label "Average price index:"
+        value 54.17
+        color "#2ECC71"
+        animation "fadeIn 0.5s 0.8s"
+    }
+    
+    /* Percentage difference animation */
+    element percentageDiff {
+        type "animated-number"
+        from 0
+        to 19.7
+        duration 2s
+        prefix "19.7% lower average price"
+        color "#1ABC9C"
+        fontSize 36
+        animation "countUp 2s 1.5s"
+    }
+    
+    /* Comparison label */
+    element comparisonLabel {
+        type "text"
+        content "Same charging time. Lower electricity cost."
+        font "Inter, 28px, bold"
+        position 960 200
+        color "#ECF0F1"
+        animation "fadeIn 0.5s 1.2s"
+    }
+    
+    /* Disclaimer */
+    element disclaimer {
+        type "text"
+        content "Illustrative example based on normalized price indices. Actual savings depend on market prices, tariffs and charging conditions."
+        font "Inter, 18px"
+        position 960 560
+        color "#7F8C8D"
+        animation "fadeIn 0.5s 2.0s"
+    }
+    
+    /* On-screen text */
+    element text5d {
+        type "text"
+        content "Same charging time. Lower electricity cost."
+        font "Inter, 28px, bold"
+        position 960 180
+        color "#ECF0F1"
+        animation "fadeIn 0.5s 1.2s"
+    }
+    
+    element text5e {
+        type "text"
+        content "19.7% lower average price"
+        font "Inter, 28px, bold"
+        position 960 240
+        color "#1ABC9C"
+        animation "fadeIn 0.5s 1.5s"
+    }
+}
+
+# Scene 6: Closing (31.0 - 35.0 seconds)
+scene 6 {
+    time 31.0 35.0
+    title "Closing"
+    background "#0A0A0A"
+    
+    /* Return to SmartCharge visual identity */
+    element smartChargeClose {
+        type "logo"
+        name "smartcharge-logo"
+        position 960 300
+        scale 1.5
+        animation "fadeInUp 1s 0.0s"
+    }
+    
+    /* Completed charging schedule */
+    element completedSchedule {
+        type "timeline"
+        dataSource "data.json #CHEAPEST_HOURS"
+        position 960 450
+        color "#2ECC71"
+        animation "fadeIn 0.5s 1.0s"
+    }
+    
+    /* EV with full battery, ready to depart */
+    element evFull {
+        type "illustration"
+        name "ev-full-battery"
+        position 960 700
+        scale 1.0
+        color "#1A7A7E"
+        animation "fadeIn 0.5s 1.5s"
+    }
+    
+    /* SmartCharge logo and website */
+    element logoAndWebsite {
+        type "group"
+        elements ["smartcharge-logo", "website-text"]
+        position 960 850
+        animation "fadeIn 0.5s 2.0s"
+    }
+    
+    element websiteText {
+        type "text"
+        content "https://smartcharge.it.com/en/smart-charging/"
+        font "Inter, 20px"
+        color "#1ABC9C"
+        animation "fadeIn 0.5s 2.3s"
+    }
+    
+    /* On-screen text */
+    element text6a {
+        type "text"
+        content "Your car is ready when you are."
+        font "Inter, 32px, bold"
+        position 960 200
+        color "#ECF0F1"
+        animation "fadeInUp 0.5s 0.0s"
+    }
+    
+    element text6b {
+        type "text"
+        content "SmartCharge — Smarter charging. Lower costs."
+        font "Inter, 24px"
+        position 960 250
+        color "#1ABC9C"
+        animation "fadeIn 0.5s 0.5s"
+    }
+}
