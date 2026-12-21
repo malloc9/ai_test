@@ -235,6 +235,49 @@ All of the following must pass:
 - Sound effects balanced under music
 - Final mix consistent throughout
 
+## Charging planner
+
+The repository also contains a standalone, standard-library-only Python
+command-line tool, `charge_planner`, that turns hourly electricity prices
+into the cheapest EV charging schedule. It does not touch the video
+project.
+
+Usage:
+
+```bash
+python3 -m charge_planner --prices examples/prices.csv --need-kwh 40 --max-kw 11 --start 2026-01-05T18:00 --deadline 2026-01-06T06:00
+```
+
+Arguments:
+
+| Argument | Meaning |
+|---|---|
+| `--prices FILE` | CSV with header `start,price`; one row per hour (`start` is an ISO local date-time, `price` is the price per kWh). Extra columns are ignored. |
+| `--need-kwh N` | Energy to add, in kWh (> 0). |
+| `--max-kw P` | Charger power, in kW (> 0). One hour of charging adds at most `P` kWh. |
+| `--start DATETIME` | The car is plugged in at this time (ISO local date-time). |
+| `--deadline DATETIME` | The car must be charged by this time (ISO local date-time). |
+
+Rules: a slot is usable only if it starts at or after `--start` and ends
+(start + 1 hour) at or before `--deadline`. Usable slots are used
+cheapest first; on equal prices the earlier slot comes first. Each chosen
+slot gets `min(max_kw, still needed)` kWh, so only the last chosen slot
+can be partial. The result is one JSON object on stdout:
+
+```json
+{"schedule": [{"start": "2026-01-06T00:00", "kwh": 7.0, "price": 0.12, "cost": 0.84}],
+ "total_kwh": 40.0, "total_cost": 4.25}
+```
+
+Exit codes: `0` on success, `2` when the usable slots cannot add the
+requested energy (a message on stderr says how many kWh are missing),
+and `1` for invalid input (unreadable file, bad header or row, duplicate
+`start`, `N` <= 0, `P` <= 0, a deadline not after the start, or a bad
+argument). The planning logic lives in `charge_planner/planner.py` as the
+pure function `plan(...)`, separate from the CLI in
+`charge_planner/__main__.py`, and is covered by
+`charge_planner/tests/`.
+
 ## Deliverables
 
 1. **final.mp4** — Complete rendered video (H.264, 1920 × 1080, 60 FPS, 30-35 seconds)
