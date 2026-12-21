@@ -9,9 +9,11 @@ This project creates a production-ready infographic video (30-35 seconds) explai
 ```
 /workspace/
 ├── README.md                 # This file - setup and rendering instructions
+├── requirements.txt         # Python dependencies (Pillow) for the offline renderer
 ├── project/
 │   ├── data.json             # Centralized storyboard/content/data configuration
 │   ├── storyboard.py         # Timed storyboard with all on-screen text and narrative
+│   ├── render_video.py       # Offline renderer (Pillow frames + FFmpeg encoding)
 │   ├── cinetic-config.cinematic  # Cinetic Studio v3 project configuration
 │   ├── audio-credits.txt     # Music and sound-effect attribution/credits
 │   ├── assets/               # Project assets (icons, illustrations, exported assets)
@@ -243,6 +245,23 @@ All of the following must pass:
 6. **ASSETS.md** — Third-party assets and license information
 
 ## How to Render the Video
+
+### Offline Renderer (no Cinetic Studio required)
+
+The repository ships an offline renderer, `project/render_video.py`, which reads
+the centralized data in `project/data.json` and produces the deliverables:
+
+```bash
+# Install the Python dependency (Pillow) if needed
+pip install -r requirements.txt
+
+# Render renders/final.mp4, renders/preview.mp4 and renders/contact-sheet.png
+python3 project/render_video.py
+```
+
+Frames are drawn with Pillow and piped to FFmpeg (libx264, H.264, yuv420p,
+1920x1080, 60 FPS, 33 s). The audio is synthesized because the licensed
+"Modern Pulse" track is not part of the repository.
 
 ### Using Cinetic Studio v3
 

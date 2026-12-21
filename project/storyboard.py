@@ -180,8 +180,7 @@ STORYBOARD = [
             "optimized result animated and percentage difference revealed"
         ],
         onScreenText=[
-            text(primary=SCENE_5_TEXT_PRIMARY_1, secondary=SCENE_5_TEXT_PRIMARY_2),
-            text(disclaimer=SCENE_5_TEXT_DISCLAIMER)
+            text(primary=SCENE_5_TEXT_PRIMARY_1, secondary=SCENE_5_TEXT_PRIMARY_2, disclaimer=SCENE_5_TEXT_DISCLAIMER)
         ]
     ),
 
@@ -197,7 +196,7 @@ STORYBOARD = [
         ],
         onScreenText=[
             text(primary=SCENE_6_TEXT_PRIMARY_1, secondary=SCENE_6_TEXT_PRIMARY_2),
-            website=SCENE_6_WEBSITE
+            {"website": SCENE_6_WEBSITE}
         ]
     ),
 ]
