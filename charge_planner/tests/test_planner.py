@@ -54,12 +54,15 @@ class SelectionTest(unittest.TestCase):
             [
                 ("2026-01-05T10:00", 0.5),
                 ("2026-01-05T11:00", 0.5),
+                ("2026-01-05T12:00", 0.5),
             ]
         )
-        result = plan(rows, 1, 1, dt("2026-01-05T10:00"), dt("2026-01-05T12:00"))
+        # Only two of the three equal-price slots fit, so the earlier
+        # ones (10:00 and 11:00) must be chosen.
+        result = plan(rows, 2, 1, dt("2026-01-05T10:00"), dt("2026-01-05T13:00"))
         self.assertEqual(
             [(entry["start"], entry["kwh"]) for entry in result["schedule"]],
-            [("2026-01-05T10:00", 1.0)],
+            [("2026-01-05T10:00", 1.0), ("2026-01-05T11:00", 1.0)],
         )
 
     def test_partial_last_slot(self):
